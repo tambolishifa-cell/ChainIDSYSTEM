@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    DEPLOYMENT DESCRIPTOR (web.xml)
+    ------------------------------------------------------------
+    Tomcat 10 requires the Jakarta EE 10 schema (namespace
+    "https://jakarta.ee/xml/ns/jakartaee"). Using the old
+    javax-based schema here will cause Tomcat to silently ignore
+    listeners/filters or throw class-loading errors.
+
+    This file wires together:
+      1. Welcome file (what loads at "/")
+      2. Session timeout
+      3. Context listener (DB pool init/teardown) - added in Module 2
+      4. Auth filter (login enforcement) - added in Module 2
+      5. Error page mappings
+    ============================================================
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Group Management System</display-name>
+
+    <!-- First page shown when hitting the context root -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Session expires after 30 minutes of inactivity -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+    <!--
+        NOTE: <servlet> / <servlet-mapping>, <filter>, and <listener>
+        entries for AuthFilter, ChainController, AppContextListener
+        etc. will be added here in Module 2 (DB + Model layer) and
+        Module 3 (Controllers), so this file stays valid and grows
+        incrementally instead of being generated all at once.
+    -->
+
+    <!-- Generic error page routing -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+
+</web-app>
